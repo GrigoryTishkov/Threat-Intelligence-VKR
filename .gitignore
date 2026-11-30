@@ -2,3 +2,17 @@
 /_site/
 
 **/*.quarto_ipynb
+
+# Локальная конфигурация и результаты запусков arxivcti
+/arxivcti/config.yml
+/arxivcti/profile.yml
+/arxivcti/.env.*
+!/arxivcti/.env.example
+/arxivcti/eval/
+*.gguf
+
+# Локальная сборка сравнительного исследования
+/research_analysis/.Rproj.user/
+/research_analysis/.quarto/
+/research_analysis/_rendered/
+/research_analysis/output/sessionInfo.txt

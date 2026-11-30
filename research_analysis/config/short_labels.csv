@@ -1,0 +1,8 @@
+topic,criterion_id,short
+ti,I01,хеш
+ti,I05,IP
+ti,I08,домен
+ti,I09,URL
+ti,I10,email
+ti,T04,STIX
+ti,T05,TAXII

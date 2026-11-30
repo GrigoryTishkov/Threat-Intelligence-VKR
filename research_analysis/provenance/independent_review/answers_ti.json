@@ -1,0 +1,182 @@
+[
+  {
+    "item_id": "B01",
+    "assessment": "Не установлено",
+    "url": "https://bi.zone/catalog/products/threat-intelligence/",
+    "locator": "Страница продукта: интеграция",
+    "quote": "«Вместе с доступом к порталу вы получаете средства интеграции»; «больше 20 инструментов для экспорта информации» — TAXII/STIX/API на странице не упоминаются.",
+    "confidence": "низкая",
+    "note": "Руководство пользователя BI.ZONE (PDF) недоступно: WebFetch вернул ROBOTS_DISALLOWED. Доступная страница содержит только общий термин интеграции. Обзор Anti-Malware.ru по BI.ZONE форматов тоже не называет."
+  },
+  {
+    "item_id": "B02",
+    "assessment": "Да",
+    "url": "https://www.ptsecurity.com/upload/corporate/ru-ru/products/pt-threat-intelligence-feeds/ptfeeds_datasheet_ru.pdf",
+    "locator": "Разд. 1 «Общие сведения»; разд. 3, табл. 1",
+    "quote": "«Продукт содержит широкий спектр индикаторов компрометации, включая:» домены, IP-адреса, ссылки и хеш-суммы файлов; в табл. 1 типы фидов «Domains / URLs / IPs / Hashes».",
+    "confidence": "высокая",
+    "note": "Алгоритмы хешей в описании не названы. Новость PT Fusion недоступна (ROBOTS_DISALLOWED)."
+  },
+  {
+    "item_id": "B03",
+    "assessment": "Не установлено",
+    "url": "https://bi.zone/catalog/products/threat-intelligence/",
+    "locator": "Страница продукта: назначение, интеграция",
+    "quote": "«>70 млн индикаторов компрометации на портале» — конкретные типы индикаторов, в т.ч. хеши файлов, не перечислены.",
+    "confidence": "низкая",
+    "note": "Основной документ (руководство пользователя, PDF) недоступен: ROBOTS_DISALLOWED."
+  },
+  {
+    "item_id": "B04",
+    "assessment": "Да",
+    "url": "https://content.kaspersky-labs.com/se/media/en/business-security/enterprise/kaspersky-threat-data-feeds-leaflet.pdf",
+    "locator": "What's in the feeds; Malicious Hash Data Feed",
+    "quote": "Entries in feeds ... contain contextual data: ... \"hashes of malicious files\"; Malicious Hash Data Feed: \"Hashes of common malicious files\" (indicator type: Hash).",
+    "confidence": "высокая",
+    "note": "Алгоритмы (MD5/SHA1/SHA256) в листовке не названы. Страницы support.kaspersky.com (About, CyberTrace) отдают заглавную страницу базы знаний без статьи."
+  },
+  {
+    "item_id": "B05",
+    "assessment": "Не установлено",
+    "url": "https://www.ptsecurity.com/upload/corporate/ru-ru/products/pt-threat-intelligence-feeds/ptfeeds_datasheet_ru.pdf",
+    "locator": "Разд. 1 «Общие сведения»; разд. 3, табл. 1",
+    "quote": "Перечень индикаторов «включая» домены, IP-адреса, ссылки и хеш-суммы; табл. 1 «Domains / URLs / IPs / Hashes». Адрес электронной почты как объект не упоминается.",
+    "confidence": "средняя",
+    "note": "Перечень не исчерпывающий («включая»), явного исключения нет. Инфарс и Anti-Malware.ru email тоже не упоминают. Новость PT Fusion недоступна (ROBOTS_DISALLOWED)."
+  },
+  {
+    "item_id": "B06",
+    "assessment": "Не установлено",
+    "url": "https://raw.githubusercontent.com/AlienVault-OTX/OTX-Python-SDK/081f75bef485091b3e5b2c0a20042b800e452eef/OTXv2.py",
+    "locator": "OTXv2.py: create_pulse (параметры пульса)",
+    "quote": "Параметры пульса: name, description, tlp, tags, references, indicators, adversary, targeted_countries, industries, malware_families, attack_ids — полей риска, достоверности или оценки нет.",
+    "confidence": "средняя",
+    "note": "TLP — уровень распространения, не оценка опасности. В test_client.py и в объявлении о STIX/TAXII (2019) оценки тоже не упоминаются."
+  },
+  {
+    "item_id": "B07",
+    "assessment": "Да",
+    "url": "https://docs.recordedfuture.com/reference/vulnerability-risk-list",
+    "locator": "Response data: EvidenceDetails",
+    "quote": "\"EvidenceDetails (a JSON-encoded array of evidence objects per triggered risk rule, including rule name, category, criticality, sighting counts, source references, and timestamps\"",
+    "confidence": "средняя",
+    "note": "Для сервиса STIX/TAXII 2.1 поля external_references/created_by_ref не описаны; есть только labels со сработавшими правилами риска. Основание — список риска (уязвимости)."
+  },
+  {
+    "item_id": "B08",
+    "assessment": "Нет",
+    "url": "https://urlhaus.abuse.ch/api/",
+    "locator": "Plain-Text URL List (URLs only)",
+    "quote": "Заголовок «Plain-Text URL List (URLs only)»: «a dump of all malware URLs known to URLhaus», по одному URL в строке.",
+    "confidence": "средняя",
+    "note": "Состав выгрузки ограничен URL; домен/хост отдельным объектом не передаётся (хост виден лишь как часть URL). Часть описания раздела доступна только после входа (Auth-Key)."
+  },
+  {
+    "item_id": "B09",
+    "assessment": "Да",
+    "url": "https://urlhaus.abuse.ch/api/",
+    "locator": "Plain-Text URL List (URLs only)",
+    "quote": "\"a dump of all malware URLs known to URLhaus\"; один URL в строке, для сопоставления с логами веб-прокси или как блок-лист.",
+    "confidence": "высокая",
+    "note": ""
+  },
+  {
+    "item_id": "B10",
+    "assessment": "Не установлено",
+    "url": "https://www.f6.ru/products/threat-intelligence-feeds/",
+    "locator": "Описание сервиса",
+    "quote": "«Структурированные, непрерывно обновляемые потоки данных о киберугрозах»; «Доступ к историческим данным за последние 12+ лет» — поля дат записей не описаны.",
+    "confidence": "средняя",
+    "note": "Блог F6 о SIEM и страница платформы F6 TI тоже не описывают first/last seen, даты создания или срок действия. В обзоре Anti-Malware.ru временные метки F6 не упоминаются."
+  },
+  {
+    "item_id": "B11",
+    "assessment": "Да",
+    "url": "https://content.kaspersky-labs.com/se/media/en/business-security/enterprise/kaspersky-threat-data-feeds-leaflet.pdf",
+    "locator": "What's in the feeds",
+    "quote": "Entries in feeds ... contain contextual data: ... \"tactics, techniques and procedures of attacks according to MITRE ATT&CK classification\".",
+    "confidence": "высокая",
+    "note": "Страницы support.kaspersky.com не содержали статей (заглавная страница базы знаний)."
+  },
+  {
+    "item_id": "B12",
+    "assessment": "Не установлено",
+    "url": "https://content.kaspersky-labs.com/se/media/en/business-security/enterprise/kaspersky-threat-data-feeds-leaflet.pdf",
+    "locator": "What's in the feeds; Crimeware Hash/URL Data Feed",
+    "quote": "Состав записей: threat names, IP и домены, хеши, TTP, timestamps, geographical position, popularity; Crimeware-фиды — файлы «described in Kaspersky Crimeware reports» (описание охвата, а не поле).",
+    "confidence": "средняя",
+    "note": "Поля источника или ссылки на отчёт в записи не названы. Таблицы полей CyberTrace (support.kaspersky.com) недоступны: отдаётся заглавная страница базы знаний."
+  },
+  {
+    "item_id": "B13",
+    "assessment": "Не установлено",
+    "url": "https://bazaar.abuse.ch/api/",
+    "locator": "Query a malware sample (hash), get_info: таблица ответа",
+    "quote": "Отдельного поля URL в ответе нет; ole_information/oleobj_links: «External relationships (links)»; file_information: «Contextual information about the file sample».",
+    "confidence": "средняя",
+    "note": "delivery_method содержит только категории (web_download, email_link). Пограничный случай: oleobj_links могут содержать ссылки, но URL прямо не назван. Пример ответа JSON на странице отсутствует."
+  },
+  {
+    "item_id": "B14",
+    "assessment": "Да",
+    "url": "https://raw.githubusercontent.com/AlienVault-OTX/OTX-Python-SDK/081f75bef485091b3e5b2c0a20042b800e452eef/OTXv2.py",
+    "locator": "OTXv2.py: create_pulse, docstring",
+    "quote": "\":param adversary(string) Name of adversary related to pulse\"; в pulse: 'adversary': kwargs.get('adversary').",
+    "confidence": "высокая",
+    "note": "Подтверждено также tests/test_client.py, test_more_params: adversary=\"APT 1\"."
+  },
+  {
+    "item_id": "B15",
+    "assessment": "Да",
+    "url": "https://raw.githubusercontent.com/AlienVault-OTX/OTX-Python-SDK/081f75bef485091b3e5b2c0a20042b800e452eef/IndicatorTypes.py",
+    "locator": "IndicatorTypes.py: URL; all_types",
+    "quote": "URL: \"Uniform Resource Location (URL) summarizing the online location of a file or resource.\" — входит в список all_types.",
+    "confidence": "высокая",
+    "note": ""
+  },
+  {
+    "item_id": "B16",
+    "assessment": "Да",
+    "url": "https://content.kaspersky-labs.com/se/media/en/business-security/enterprise/kaspersky-threat-data-feeds-leaflet.pdf",
+    "locator": "Overview; What's in the feeds",
+    "quote": "\"The data feeds include information on known malware...\"; в записях фидов — \"threat names\".",
+    "confidence": "средняя",
+    "note": "Слово «family» в листовке не встречается; признак подтверждён через названия угроз и сведения об известном ВПО."
+  },
+  {
+    "item_id": "B17",
+    "assessment": "Не установлено",
+    "url": "https://ptsecurity.com/about/news/pt-fusion-now-allows-you-to-integrate-threat-data-streams-directly-into-your-security-solutions/",
+    "locator": "Выгрузки STIX, JSON, CSV",
+    "quote": "Документ недоступен. В листовке: «PT Feeds поддерживает разные форматы» без перечня; Anti-Malware.ru: получение фидов «через REST API».",
+    "confidence": "низкая",
+    "note": "Новость PT Fusion недоступна: ROBOTS_DISALLOWED. В доступных документах (листовка PT, Инфарс, Anti-Malware.ru) STIX не упоминается."
+  },
+  {
+    "item_id": "B18",
+    "assessment": "Да",
+    "url": "https://docs.recordedfuture.com/reference/stix-taxii-21-service",
+    "locator": "Overview; Collections",
+    "quote": "\"The service implements parts of the RESTful interface defined by the TAXII Version 2.1 standard\"; \"Each API root contains 5 collections, one per IOC type\" — объекты STIX 2.1.",
+    "confidence": "высокая",
+    "note": "Список риска по уязвимостям также: \"Output formats include CSV (default), STIX 1.1.1, STIX 1.2, and STIX 2.1.\""
+  },
+  {
+    "item_id": "B19",
+    "assessment": "Да",
+    "url": "https://content.kaspersky-labs.com/se/media/en/business-security/enterprise/kaspersky-threat-data-feeds-leaflet.pdf",
+    "locator": "What's in the feeds; IP Reputation Data Feed",
+    "quote": "\"established IP addresses and domain names of malicious web resources\"; IP Reputation Data Feed: \"Various categories of suspicious and malicious IP addresses\" (indicator type: IP).",
+    "confidence": "высокая",
+    "note": ""
+  },
+  {
+    "item_id": "B20",
+    "assessment": "Нет",
+    "url": "https://urlhaus.abuse.ch/api/",
+    "locator": "Plain-Text URL List (URLs only); следующий раздел Collected Payloads (CSV)",
+    "quote": "Выгрузка «Plain-Text URL List (URLs only)» — по одному URL в строке; хеши (MD5/SHA256) входят в отдельную выгрузку «Collected Payloads (CSV)».",
+    "confidence": "высокая",
+    "note": "Часть описания раздела доступна только после входа (Auth-Key)."
+  }
+]

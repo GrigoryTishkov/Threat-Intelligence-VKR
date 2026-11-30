@@ -1,0 +1,53 @@
+Package: arxivcti
+Type: Package
+Title: Analysis of Scientific Publications for Cyber Threat Intelligence Enrichment Using Large Language Models
+Version: 0.5.0
+Authors@R:
+    person("Grisha", "Tiskov", email = "grisatiskov@gmail.com",
+           role = c("aut", "cre"))
+Description: Prototype of a system that monitors new arXiv publications,
+    selects them according to an information-needs profile, prepares the full
+    text (arXiv HTML, GROBID or OCR), extracts methods, results and entities
+    with verbatim supporting quotes using a local large language model
+    (Qwen3.5 9B served by LM Studio or llama.cpp through an OpenAI-compatible
+    API), checks every value programmatically, maps methods to MITRE ATT&CK
+    and MITRE ATLAS techniques and CWE weakness classes, stores records in ClickHouse and exports them
+    to STIX 2.1. The services exchange tasks through RabbitMQ. The package is
+    organised as a research compendium: code, tests, prompts, JSON schemas,
+    configuration and scripts for sample selection and quality metrics.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Language: ru
+Depends:
+    R (>= 4.1.0)
+Imports:
+    cli,
+    curl,
+    httr2 (>= 1.0.0),
+    jsonlite,
+    openssl,
+    rlang,
+    stats,
+    stringi,
+    tools,
+    utils,
+    xml2,
+    yaml
+Suggests:
+    bslib (>= 0.9.0),
+    askpass,
+    callr,
+    htmltools,
+    knitr,
+    pdftools,
+    reticulate (>= 1.41),
+    rmarkdown,
+    shiny,
+    tesseract,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.1
+RoxygenNote: 7.3.1

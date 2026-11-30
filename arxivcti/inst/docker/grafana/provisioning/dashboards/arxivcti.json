@@ -1,0 +1,243 @@
+{
+ "uid": "arxivcti-overview",
+ "title": "arxivcti — корпус публикаций",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "time": {
+  "from": "now-180d",
+  "to": "now"
+ },
+ "timezone": "browser",
+ "tags": [
+  "arxivcti"
+ ],
+ "panels": [
+  {
+   "id": 1,
+   "type": "timeseries",
+   "title": "Отобранные публикации по темам (по неделям)",
+   "gridPos": {
+    "h": 9,
+    "w": 24,
+    "x": 0,
+    "y": 0
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "arxivcti-clickhouse"
+     },
+     "editorType": "sql",
+     "format": 0,
+     "queryType": "timeseries",
+     "rawSql": "SELECT toStartOfWeek(published) AS time, topic_category, count() AS n FROM arxivcti.publications FINAL WHERE relevant = 1 AND $__timeFilter(published) GROUP BY time, topic_category ORDER BY time"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "timeseries",
+   "title": "Техники ATT&CK и ATLAS (по неделям)",
+   "gridPos": {
+    "h": 9,
+    "w": 24,
+    "x": 0,
+    "y": 9
+   },
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "drawStyle": "bars",
+      "stacking": {
+       "mode": "normal"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "arxivcti-clickhouse"
+     },
+     "editorType": "sql",
+     "format": 0,
+     "queryType": "timeseries",
+     "rawSql": "SELECT toStartOfWeek(p.published) AS time, m.external_id AS technique, count() AS n FROM arxivcti.mappings AS m FINAL INNER JOIN (SELECT arxiv_id, version, run_id, published FROM arxivcti.publications FINAL WHERE relevant = 1) AS p ON m.arxiv_id = p.arxiv_id AND m.version = p.version AND m.run_id = p.run_id WHERE m.removed = 0 AND $__timeFilter(p.published) GROUP BY time, technique ORDER BY time"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "timeseries",
+   "title": "Объекты воздействия (сущности с ролью «объект исследования», по неделям)",
+   "gridPos": {
+    "h": 9,
+    "w": 24,
+    "x": 0,
+    "y": 18
+   },
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "drawStyle": "bars",
+      "stacking": {
+       "mode": "normal"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "arxivcti-clickhouse"
+     },
+     "editorType": "sql",
+     "format": 0,
+     "queryType": "timeseries",
+     "rawSql": "SELECT toStartOfWeek(p.published) AS time, e.normalized AS object, count() AS n FROM arxivcti.entities AS e FINAL INNER JOIN (SELECT arxiv_id, version, run_id, published FROM arxivcti.publications FINAL WHERE relevant = 1) AS p ON e.arxiv_id = p.arxiv_id AND e.version = p.version AND e.run_id = p.run_id WHERE e.role = 'object' AND $__timeFilter(p.published) GROUP BY time, object ORDER BY time"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "piechart",
+   "title": "Типы проверки методов",
+   "gridPos": {
+    "h": 9,
+    "w": 8,
+    "x": 0,
+    "y": 27
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "arxivcti-clickhouse"
+     },
+     "editorType": "sql",
+     "format": 1,
+     "queryType": "table",
+     "rawSql": "SELECT multiIf( validation_type = 'proposed_scenario', 'Предложенный сценарий', validation_type = 'lab_experiment', 'Лабораторный эксперимент', validation_type = 'real_world_observation', 'Наблюдение реальной атаки', validation_type = 'literature_synthesis', 'Обобщение опубликованных результатов', empty(trimBoth(validation_type)), 'Не указано', validation_type) AS validation_label, count() AS n FROM arxivcti.methods FINAL WHERE (arxiv_id, version, run_id) IN (SELECT arxiv_id, version, run_id FROM arxivcti.publications FINAL WHERE relevant = 1 AND $__timeFilter(published)) GROUP BY validation_label ORDER BY n DESC, validation_label"
+    }
+   ],
+   "transformations": [
+    {
+     "id": "rowsToFields",
+     "options": {}
+    }
+   ],
+   "options": {
+    "pieType": "pie",
+    "reduceOptions": {
+     "values": false,
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": ""
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom",
+     "values": [
+      "value"
+     ]
+    },
+    "displayLabels": [
+     "percent"
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "type": "table",
+   "title": "Активность организаций",
+   "gridPos": {
+    "h": 9,
+    "w": 16,
+    "x": 8,
+    "y": 27
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "arxivcti-clickhouse"
+     },
+     "editorType": "sql",
+     "format": 1,
+     "queryType": "table",
+     "rawSql": "SELECT organization AS `Организация`, count() AS `Публикации` FROM (SELECT arrayJoin(arrayDistinct(arrayFilter(name -> (match(name, '\\\\p{L}') AND NOT match(name, '^([0-9]{4}-){3}[0-9]{3}[0-9Xx]$')), arrayMap(name -> trimBoth(replaceRegexpOne(trimBoth(name), '(?i)^(affiliation[[:space:]]*:[[:space:]]*)+', '')), affiliations)))) AS organization FROM arxivcti.publications FINAL WHERE relevant = 1 AND $__timeFilter(published)) GROUP BY organization ORDER BY count() DESC, organization LIMIT 20"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "inspect": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Публикации"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 140
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Организация"
+      },
+      "properties": [
+       {
+        "id": "custom.wrapText",
+        "value": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "type": "table",
+   "title": "Время обработки по этапам, с",
+   "gridPos": {
+    "h": 8,
+    "w": 24,
+    "x": 0,
+    "y": 36
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "arxivcti-clickhouse"
+     },
+     "editorType": "sql",
+     "format": 1,
+     "queryType": "table",
+     "rawSql": "SELECT stage, count() AS n, quantile(0.5)(duration_ms) / 1000 AS median_s, quantile(0.9)(duration_ms) / 1000 AS p90_s, sum(prompt_tokens + completion_tokens) AS tokens FROM arxivcti.processing_log WHERE state = 'done' AND $__timeFilter(ts) GROUP BY stage ORDER BY stage"
+    }
+   ]
+  }
+ ]
+}

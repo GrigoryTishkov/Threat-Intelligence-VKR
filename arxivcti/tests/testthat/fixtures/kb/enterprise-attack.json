@@ -1,0 +1,232 @@
+{
+ "type": "bundle",
+ "id": "bundle--9d0f6b8f-0b3e-4a8d-9b5f-111111111111",
+ "objects": [
+  {
+   "type": "x-mitre-collection",
+   "id": "x-mitre-collection--1f5f1533-f617-4ca8-9ab4-6a02367fa019",
+   "spec_version": "2.1",
+   "name": "Enterprise ATT&CK",
+   "x_mitre_version": "20.0",
+   "created": "2018-01-17T12:56:55.080Z",
+   "modified": "2026-10-13T17:53:10.145Z"
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c",
+   "created": "2020-01-01T00:00:00.000Z",
+   "modified": "2026-01-01T00:00:00.000Z",
+   "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+   "name": "Exploit Public-Facing Application",
+   "description": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network. The weakness in the system can be a software bug, a temporary glitch, or a misconfiguration.(Citation: NVD CVE-2016-6662)",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1190",
+     "url": "https://attack.mitre.org/techniques/T1190"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "x_mitre_deprecated": false,
+   "revoked": false
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--cbb66055-0325-4111-aca0-40547b6ad5b0",
+   "created": "2020-01-01T00:00:00.000Z",
+   "modified": "2026-01-01T00:00:00.000Z",
+   "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+   "name": "Obtain Capabilities: Artificial Intelligence",
+   "description": "Adversaries may obtain access to generative artificial intelligence tools, such as large language models (LLMs), to aid various techniques during targeting, including developing exploits and automating vulnerability exploitation.",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1588.007",
+     "url": "https://attack.mitre.org/techniques/T1588/007"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "resource-development"
+    }
+   ],
+   "x_mitre_deprecated": false,
+   "revoked": false
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830",
+   "created": "2020-01-01T00:00:00.000Z",
+   "modified": "2026-01-01T00:00:00.000Z",
+   "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+   "name": "Command and Scripting Interpreter",
+   "description": "Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries.",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1059",
+     "url": "https://attack.mitre.org/techniques/T1059"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "x_mitre_deprecated": false,
+   "revoked": false
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b",
+   "created": "2020-01-01T00:00:00.000Z",
+   "modified": "2026-01-01T00:00:00.000Z",
+   "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+   "name": "Phishing",
+   "description": "Adversaries may send phishing messages to gain access to victim systems.",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1566",
+     "url": "https://attack.mitre.org/techniques/T1566"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "x_mitre_deprecated": false,
+   "revoked": false
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--4a5b7ade-8bb5-4853-84ed-23f262002665",
+   "created": "2020-01-01T00:00:00.000Z",
+   "modified": "2026-01-01T00:00:00.000Z",
+   "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+   "name": "Escape to Host",
+   "description": "Adversaries may break out of a container to gain access to the underlying host, for example by exploiting a vulnerability in the container runtime such as runc.",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T1611",
+     "url": "https://attack.mitre.org/techniques/T1611"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "privilege-escalation"
+    }
+   ],
+   "x_mitre_deprecated": false,
+   "revoked": false
+  },
+  {
+   "type": "attack-pattern",
+   "spec_version": "2.1",
+   "id": "attack-pattern--00000000-0000-4000-8000-000000000001",
+   "created": "2020-01-01T00:00:00.000Z",
+   "modified": "2026-01-01T00:00:00.000Z",
+   "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+   "name": "Old deprecated technique",
+   "description": "Deprecated.",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "T9999",
+     "url": "https://attack.mitre.org/techniques/T9999"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "x_mitre_deprecated": true,
+   "revoked": false
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--e2d45c24-0b1d-4b1c-9d3e-1d8b6b3f5a71",
+   "created": "2020-01-01T00:00:00.000Z",
+   "modified": "2026-01-01T00:00:00.000Z",
+   "name": "HDoor",
+   "is_family": true,
+   "x_mitre_aliases": [
+    "HDoor",
+    "Custom HDoor"
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "S0061",
+     "url": "https://attack.mitre.org/software/S0061"
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "spec_version": "2.1",
+   "id": "tool--afc079f3-c0ea-4096-b75d-3f05338b7f60",
+   "created": "2020-01-01T00:00:00.000Z",
+   "modified": "2026-01-01T00:00:00.000Z",
+   "name": "Mimikatz",
+   "x_mitre_aliases": [
+    "Mimikatz"
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "S0002",
+     "url": "https://attack.mitre.org/software/S0002"
+    }
+   ]
+  },
+  {
+   "type": "intrusion-set",
+   "spec_version": "2.1",
+   "id": "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c",
+   "created": "2020-01-01T00:00:00.000Z",
+   "modified": "2026-01-01T00:00:00.000Z",
+   "name": "APT28",
+   "aliases": [
+    "APT28",
+    "Fancy Bear",
+    "Sofacy"
+   ],
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "external_id": "G0007",
+     "url": "https://attack.mitre.org/groups/G0007"
+    }
+   ]
+  },
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+   "created": "2017-06-01T00:00:00.000Z",
+   "modified": "2017-06-01T00:00:00.000Z",
+   "name": "The MITRE Corporation",
+   "identity_class": "organization"
+  }
+ ]
+}

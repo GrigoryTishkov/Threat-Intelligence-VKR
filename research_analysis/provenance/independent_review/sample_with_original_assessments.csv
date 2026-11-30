@@ -1,0 +1,41 @@
+item_id,topic,solution_id,solution,criterion_id,assessment
+B01,ti,TI04,BI.ZONE Threat Intelligence,T05,Не установлено
+B02,ti,TI03,PT Threat Intelligence Feeds,I01,Да
+B03,ti,TI04,BI.ZONE Threat Intelligence,I01,Да
+B04,ti,TI01,Kaspersky Threat Data Feeds,I01,Да
+B05,ti,TI03,PT Threat Intelligence Feeds,I10,Не установлено
+B06,ti,TI07,AlienVault OTX,T03,Не установлено
+B07,ti,TI05,Recorded Future,T02,Да
+B08,ti,TI09,URLhaus Plain-Text URL List,I08,Нет
+B09,ti,TI09,URLhaus Plain-Text URL List,I09,Да
+B10,ti,TI02,F6 Threat Intelligence Feeds,T01,Не установлено
+B11,ti,TI01,Kaspersky Threat Data Feeds,I14,Да
+B12,ti,TI01,Kaspersky Threat Data Feeds,T02,Да
+B13,ti,TI10,MalwareBazaar,I09,Не установлено
+B14,ti,TI07,AlienVault OTX,I13,Да
+B15,ti,TI07,AlienVault OTX,I09,Да
+B16,ti,TI01,Kaspersky Threat Data Feeds,I12,Да
+B17,ti,TI03,PT Threat Intelligence Feeds,T04,Да
+B18,ti,TI05,Recorded Future,T04,Да
+B19,ti,TI01,Kaspersky Threat Data Feeds,I05,Да
+B20,ti,TI09,URLhaus Plain-Text URL List,I01,Нет
+B21,publications,PUB11,AI-security Knowledge Graph,G06,Не установлено
+B22,publications,PUB06,ResearchRabbit,G07,Не установлено
+B23,publications,PUB09,ORKG ASK,G04,Да
+B24,publications,PUB06,ResearchRabbit,G03,Не установлено
+B25,publications,PUB07,Litmaps,G03,Не установлено
+B26,publications,PUB07,Litmaps,G06,Да
+B27,publications,PUB03,Scite,G07,Не установлено
+B28,publications,PUB02,SciSpace,G10,Не установлено
+B29,publications,PUB10,Киберграф на HSNMFk-SPLIT,G03,Нет
+B30,publications,PUB04,Consensus,G10,Нет
+B31,publications,PUB03,Scite,G09,Да
+B32,publications,PUB01,Elicit,G05,Да
+B33,publications,PUB09,ORKG ASK,G02,Не установлено
+B34,publications,PUB08,Iris.ai RSpace,G07,Да
+B35,publications,PUB07,Litmaps,G08,Не установлено
+B36,publications,PUB03,Scite,G04,Да
+B37,publications,PUB05,Semantic Scholar,G02,Да
+B38,publications,PUB11,AI-security Knowledge Graph,G02,Не установлено
+B39,publications,PUB08,Iris.ai RSpace,G04,Да
+B40,publications,PUB08,Iris.ai RSpace,G03,Да

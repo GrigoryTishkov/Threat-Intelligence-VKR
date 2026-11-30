@@ -1,0 +1,4 @@
+seed: 20261102
+pilot pool: 1656, final pool: 3048
+created: 2026-11-11 14:58:18.146042
+pilot_extraction: 10 публикаций из 55 отнесённых к профилю; доля одной темы не более 0.5; по темам: ai_system_attacks — 5, malware — 1, vuln_discovery — 2, web_cloud — 2

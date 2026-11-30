@@ -1,0 +1,13 @@
+^.*\.Rproj$
+^README\.Rmd$
+^\.Rproj\.user$
+^\.env\.example$
+^\.env$
+^\.github$
+^\.gitignore$
+^arxivcti-data$
+^data-raw$
+^docker-compose\.yml$
+^logs$
+^results$
+^eval$

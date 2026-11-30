@@ -1,0 +1,182 @@
+[
+  {
+    "item_id": "B21",
+    "assessment": "Не установлено",
+    "url": "https://research-portal.uws.ac.uk/en/publications/a-domain-specific-knowledge-graph-for-reasoning-over-ai-security-/",
+    "locator": "Abstract",
+    "quote": "Граф строится из 780 статей; извлекаются типизированные сущности и направленные отношения закрытой онтологии атак и защит с подтверждением предложениями статьи; связи цитирования не упоминаются.",
+    "confidence": "средняя",
+    "note": "SSRN-препринт недоступен (ошибка клиента при загрузке); ScienceDirect недоступен (robots disallowed); страница ISS Lab содержит только библиографическую запись. Отсутствие упоминания цитатных связей не трактуется как «Нет»."
+  },
+  {
+    "item_id": "B22",
+    "assessment": "Не установлено",
+    "url": "https://www.researchrabbit.ai/features",
+    "locator": "Discover connections that matter; Get in the flow",
+    "quote": "\"visualize how papers, authors, and concepts interconnect\"; \"keeping track of different topics\"",
+    "confidence": "низкая",
+    "note": "Маркетинговые формулировки без описания тематической группировки; справочные статьи (Free Tier; How ResearchRabbit uses AI) описывают только карты цитирований и связи по авторству, без кластеров/тем."
+  },
+  {
+    "item_id": "B23",
+    "assessment": "Да",
+    "url": "https://arxiv.org/html/2412.04977v1",
+    "locator": "§3 System Overview, §3.1 User-Oriented Features — Information Extraction",
+    "quote": "\"There are several default columns displayed, but users can customize the extracted information.\"",
+    "confidence": "высокая",
+    "note": ""
+  },
+  {
+    "item_id": "B24",
+    "assessment": "Не установлено",
+    "url": "https://learn.researchrabbit.ai/en/articles/13545485-how-researchrabbit-uses-ai-and-where-we-don-t",
+    "locator": "Seed paper search; Connected papers and authors",
+    "quote": "Рекомендации основаны на цитированиях, социтированиях и соавторстве; \"does not use large language models to power its core recommendation algorithms\"; обработка полного текста не упоминается.",
+    "confidence": "средняя",
+    "note": "Ни один из трёх документов не упоминает PDF/полный текст, но и не содержит явного ограничения."
+  },
+  {
+    "item_id": "B25",
+    "assessment": "Не установлено",
+    "url": "https://www.litmaps.com/features",
+    "locator": "Search; Visualize; Monitor",
+    "quote": "Поиск по каталогу 270+ млн статей и ранжирование \"based on connection, using citations and references\"; полный текст не упоминается.",
+    "confidence": "средняя",
+    "note": "Документы Monitor и Export также не упоминают полный текст; явного ограничения нет."
+  },
+  {
+    "item_id": "B26",
+    "assessment": "Да",
+    "url": "https://www.litmaps.com/features",
+    "locator": "Search",
+    "quote": "\"Litmaps finds the most relevant articles based on connection, using citations and references.\"",
+    "confidence": "высокая",
+    "note": ""
+  },
+  {
+    "item_id": "B27",
+    "assessment": "Не установлено",
+    "url": "https://scite.ai/blog/introducing-scite-visualizations-a-new-way-to-look-at-a-field-of-research-f9a224d8c769",
+    "locator": "Описание интерактивной сети цитирований",
+    "quote": "Визуализация — сеть цитирований: выбранная статья, кто её цитирует и что она цитирует, со стрелками и раскрытием узлов; тематическая кластеризация не описана.",
+    "confidence": "средняя",
+    "note": "На странице Features тематической организации нет; табличный режим Assistant упорядочивает источники по заданным критериям/колонкам, а не по темам."
+  },
+  {
+    "item_id": "B28",
+    "assessment": "Не установлено",
+    "url": "https://scispace.com/extract-data",
+    "locator": "Why researchers use us?; FAQ",
+    "quote": "Сравнение статей по до 50 параметрам: \"including the default suggestions\" и пользовательские колонки; предметной модели угроз/защит не описано.",
+    "confidence": "средняя",
+    "note": "Search, Find Topics и ChatPDF также не содержат предметной модели безопасности; явного ограничения нет. В ChatPDF раздел о citation interlinking без текста."
+  },
+  {
+    "item_id": "B29",
+    "assessment": "Нет",
+    "url": "https://arxiv.org/html/2403.16222v2",
+    "locator": "§ III Dataset and Pre-Processing",
+    "quote": "\"we perform topic modeling on the titles and abstracts of literature uploaded to arXiv\"; после удаления аннотаций короче 10 токенов — 2 178 187 документов.",
+    "confidence": "средняя",
+    "note": "Корпус явно описан как заголовки и аннотации; в § IV-B NER применяется к \"the text of each document\" без уточнения, но PDF/полный текст нигде не упоминаются."
+  },
+  {
+    "item_id": "B30",
+    "assessment": "Не установлено",
+    "url": "https://help.consensus.app/en/articles/10065008-using-the-study-snapshot",
+    "locator": "Study Snapshot Attribute Descriptions",
+    "quote": "Семь атрибутов: Population, Sample size, Duration, Location, Methods, Outcomes, Results — модель эмпирического исследования, не угроз и защиты.",
+    "confidence": "средняя",
+    "note": "Остальные документы Consensus (визуализации, загрузка, Citation Graph, API, экспорт, LibGuide) предметной модели угроз/защит не описывают; явного исключения для всех режимов нет."
+  },
+  {
+    "item_id": "B31",
+    "assessment": "Да",
+    "url": "https://scite.ai/blog/research-assistant-shows-its-work",
+    "locator": "Making Sense Of Twenty Open Browser Tabs",
+    "quote": "\"add columns that capture specific dimensions\"… AI заполняет их по содержанию статей; \"Export the table as a CSV and pull it into whatever reference manager you prefer.\"",
+    "confidence": "средняя",
+    "note": "Источник — блог-пост поставщика; на странице Features экспорт не описан."
+  },
+  {
+    "item_id": "B32",
+    "assessment": "Да",
+    "url": "https://support.elicit.com/en/articles/14758162-create-and-save-columns-in-elicit",
+    "locator": "Create and save columns; Systematic Reviews",
+    "quote": "В Systematic Review можно добавлять пользовательские колонки извлечения с названием и инструкциями; любую колонку можно сохранить как пресет (Save as Preset).",
+    "confidence": "высокая",
+    "note": "Подтверждается также блогом Systematic Review: поля можно \"edit, override, or manually enter your own\"."
+  },
+  {
+    "item_id": "B33",
+    "assessment": "Не установлено",
+    "url": "https://arxiv.org/html/2412.04977v1",
+    "locator": "§3.1 User-Oriented Features; §5 Conclusion",
+    "quote": "My Library — хранение и курирование статей; в планах — provenance и автоматическое расширение графа знаний; оповещения/отслеживание новых публикаций не упоминаются.",
+    "confidence": "средняя",
+    "note": ""
+  },
+  {
+    "item_id": "B34",
+    "assessment": "Да",
+    "url": "https://iris.ai/help-center/rspace/what-is-the-explore-tool",
+    "locator": "What is the Explore tool?",
+    "quote": "\"The map is divided into topics and all the results are collected underneath these topics.\"",
+    "confidence": "высокая",
+    "note": ""
+  },
+  {
+    "item_id": "B35",
+    "assessment": "Не установлено",
+    "url": "https://www.litmaps.com/features",
+    "locator": "Search; Visualize; Monitor",
+    "quote": "Описаны поиск по связям цитирования, визуализация/аннотирование карт и e-mail-оповещения; подтверждающие предложения или фрагменты текста не упоминаются.",
+    "confidence": "средняя",
+    "note": "Документы Monitor и Export также не упоминают фрагменты; явного ограничения нет."
+  },
+  {
+    "item_id": "B36",
+    "assessment": "Да",
+    "url": "https://scite.ai/features",
+    "locator": "Smart Citations",
+    "quote": "Модель глубокого обучения классифицирует каждое цитатное высказывание как supporting, contrasting или mentioning (1.6B+ citation statements).",
+    "confidence": "высокая",
+    "note": "Типизированные отношения цитирования; также пользовательские колонки в табличном режиме Assistant (блог research-assistant-shows-its-work)."
+  },
+  {
+    "item_id": "B37",
+    "assessment": "Да",
+    "url": "https://webflow.semanticscholar.org/product",
+    "locator": "Research Feeds; Alerts",
+    "quote": "Research Feeds рекомендуют свежие работы по папке библиотеки и присылают их на e-mail; есть авторские и paper-оповещения.",
+    "confidence": "высокая",
+    "note": "FAQ manage-alerts подтверждает topic alerts (\"Create Alert\" на странице темы) и автоматические e-mail-оповещения Research Feeds."
+  },
+  {
+    "item_id": "B38",
+    "assessment": "Не установлено",
+    "url": "https://research-portal.uws.ac.uk/en/publications/a-domain-specific-knowledge-graph-for-reasoning-over-ai-security-/",
+    "locator": "Abstract",
+    "quote": "Граф построен из корпуса 780 статей по атакам и защитам моделей; отслеживание новых публикаций или автоматическое обновление не упоминаются.",
+    "confidence": "средняя",
+    "note": "SSRN-препринт недоступен (ошибка клиента); ScienceDirect недоступен (robots disallowed); ISS Lab — только библиографическая запись."
+  },
+  {
+    "item_id": "B39",
+    "assessment": "Да",
+    "url": "https://iris.ai/help-center/rspace/overview-of-the-extract-tool",
+    "locator": "Output Data Layouts",
+    "quote": "\"Output Data Layouts are Excel spreadsheets with predefined variables for extraction\"; шаблоны Table Data Extraction, Patent Metadata Extraction и др.",
+    "confidence": "высокая",
+    "note": "Нестандартные схемы — по согласованию с Iris.ai (Custom extractions)."
+  },
+  {
+    "item_id": "B40",
+    "assessment": "Да",
+    "url": "https://iris.ai/help-center/rspace/full-text-summarization",
+    "locator": "Full-text summarization",
+    "quote": "Для документов с меткой full-text access инструмент даёт \"a comprehensive summary of the entire text\".",
+    "confidence": "высокая",
+    "note": "Extract также требует полнотекстового доступа к статьям."
+  }
+]

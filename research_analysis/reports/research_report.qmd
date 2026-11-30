@@ -1,0 +1,22 @@
+---
+lang: ru
+pagetitle: "Научные публикации как источник обогащения киберразведки"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+    css: report.css
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+#| results: asis
+source('R/analysis.R', encoding = 'UTF-8')
+corpora <- validate_project()
+export_results(corpora)
+writeLines(capture.output(sessionInfo()), 'output/sessionInfo.txt')
+cat(render_manuscript(corpora))
+```

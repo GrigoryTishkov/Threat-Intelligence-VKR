@@ -1,0 +1,6 @@
+source('R/analysis.R', encoding = 'UTF-8')
+corpora <- validate_project()
+cat('OK: TI 10 x 19 = 190; publications 11 x 10 = 110.\n')
+cat('OK: detailed register 11 x 19 = 209; mapping matches all main records.\n')
+cat('OK: values, references, evidence, scope, labels and narrative counts.\n')
+cat('OK: all 10 publication criteria covered once; date provenance and 300 evidence quality records.\n')

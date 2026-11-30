@@ -1,0 +1,96 @@
+{
+  "revision_date": "2026-10-11",
+  "revision": "editorial-2",
+  "scope": "Уточнение аргументации и согласование отчёта с уже имеющимися основаниями; массовая проверка новых источников не выполнялась.",
+  "changes": [
+    {
+      "file": "data/publications_assessments.csv",
+      "before": {
+        "solution_id": "PUB11",
+        "solution": "AI-security Knowledge Graph",
+        "criterion_id": "G05",
+        "assessment": "Нет",
+        "source_ids": "S51",
+        "evidence": "Сущности и направленные отношения извлекаются в рамках закрытой онтологии (closed ontology); пользовательская схема не предусмотрена.",
+        "scope": "AI-security KG: авторское описание метода",
+        "review_date": "2026-10-11",
+        "data_date": "2026-10-11",
+        "data_date_basis": "individual_review"
+      },
+      "after": {
+        "solution_id": "PUB11",
+        "solution": "AI-security Knowledge Graph",
+        "criterion_id": "G05",
+        "assessment": "Не установлено",
+        "source_ids": "S51",
+        "evidence": "В авторской аннотации описано извлечение по закрытой онтологии. Возможность пользовательской настройки не описана; из фиксированного набора типов в исследовании нельзя установить запрет такой настройки.",
+        "scope": "AI-security KG: авторская аннотация; пользовательская настройка не описана",
+        "review_date": "2026-10-11",
+        "data_date": "2026-10-11",
+        "data_date_basis": "individual_review"
+      }
+    },
+    {
+      "file": "data/publications_detailed_assessments.csv",
+      "before": {
+        "solution_id": "PUB11",
+        "solution": "AI-security Knowledge Graph",
+        "criterion_id": "G05",
+        "assessment": "Нет",
+        "source_ids": "S51",
+        "evidence": "Сущности и направленные отношения извлекаются в рамках закрытой онтологии (closed ontology); пользовательская схема не предусмотрена.",
+        "scope": "AI-security KG: авторское описание метода",
+        "review_date": "2026-10-11",
+        "data_date": "2026-10-11",
+        "data_date_basis": "individual_review"
+      },
+      "after": {
+        "solution_id": "PUB11",
+        "solution": "AI-security Knowledge Graph",
+        "criterion_id": "G05",
+        "assessment": "Не установлено",
+        "source_ids": "S51",
+        "evidence": "В авторской аннотации описано извлечение по закрытой онтологии. Возможность пользовательской настройки не описана; из фиксированного набора типов в исследовании нельзя установить запрет такой настройки.",
+        "scope": "AI-security KG: авторская аннотация; пользовательская настройка не описана",
+        "review_date": "2026-10-11",
+        "data_date": "2026-10-11",
+        "data_date_basis": "individual_review"
+      }
+    }
+  ],
+  "evidence_quality_before": {
+    "topic": "publications",
+    "solution_id": "PUB11",
+    "criterion_id": "G05",
+    "assessment": "Нет",
+    "evidence_level": "direct",
+    "review_status": "checked_document",
+    "checked_at": "2026-10-11",
+    "source_ids": "S51",
+    "checked_url": "https://research-portal.uws.ac.uk/en/publications/a-domain-specific-knowledge-graph-for-reasoning-over-ai-security-/",
+    "locator": "Аннотация",
+    "classification_basis": "Прочитан указанный раздел документа; применено определение критерия."
+  },
+  "evidence_quality_after": {
+    "topic": "publications",
+    "solution_id": "PUB11",
+    "criterion_id": "G05",
+    "assessment": "Не установлено",
+    "evidence_level": "insufficient",
+    "review_status": "checked_document",
+    "checked_at": "2026-10-11",
+    "source_ids": "S51",
+    "checked_url": "https://research-portal.uws.ac.uk/en/publications/a-domain-specific-knowledge-graph-for-reasoning-over-ai-security-/",
+    "locator": "Аннотация",
+    "classification_basis": "Пересмотр интерпретации той же аннотации: закрытая онтология не является прямым указанием на отсутствие пользовательской настройки."
+  },
+  "evidence_quality_counts": {
+    "direct": 28,
+    "indirect": 19,
+    "not_classified": 159,
+    "insufficient": 94
+  },
+  "historical_provenance": "source_reviews_20261011.csv и evidence_changes_20261011.csv сохранены как история предыдущего выпуска; текущая поправка зафиксирована здесь.",
+  "arxiv_counts": "Сохранены значения 3707 и 7924 из предоставленного выпуска; новая проверка счётчиков не заявляется.",
+  "original_html_sha256": "d16c409ea8bf8dc0abf92d570d48c0447bf23923e053ba6d56ba50cf49110648"
+}

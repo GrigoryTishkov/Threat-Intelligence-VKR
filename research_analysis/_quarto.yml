@@ -1,0 +1,8 @@
+project:
+  type: default
+  execute-dir: project
+  output-dir: _rendered
+  render:
+    - reports/research_report.qmd
+execute:
+  cache: false

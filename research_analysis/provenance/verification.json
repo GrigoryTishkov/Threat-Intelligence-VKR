@@ -1,0 +1,88 @@
+{
+  "release_date": "2026-10-12",
+  "revision": "merge-6",
+  "method": "Проверка CSV и сборка читаемой копии выполнены Python и Pandoc; запуск R, testthat и Quarto в этой редакции не выполнялся.",
+  "corpora": [
+    {
+      "topic": "ti",
+      "solutions": 10,
+      "criteria": 19,
+      "assessments": 190,
+      "sources": 40,
+      "missing_pairs": 0,
+      "duplicates": 0
+    },
+    {
+      "topic": "publications",
+      "solutions": 11,
+      "criteria": 10,
+      "assessments": 110,
+      "sources": 56,
+      "missing_pairs": 0,
+      "duplicates": 0
+    }
+  ],
+  "detailed_records": 209,
+  "detailed_mapping_records_checked": 110,
+  "assessment_flags_changed_in_editorial_revisions": 1,
+  "assessment_flags_changed_in_current_revision": 2,
+  "focused_document_checks_retained_from_previous_release": 187,
+  "new_external_document_checks": 123,
+  "independent_review": {
+    "all": {
+      "n": 40,
+      "percent": 0.9,
+      "cohen_kappa": 0.83
+    },
+    "ti": {
+      "n": 20,
+      "percent": 0.85,
+      "cohen_kappa": 0.73
+    },
+    "publications": {
+      "n": 20,
+      "percent": 0.95,
+      "cohen_kappa": 0.91
+    }
+  },
+  "evidence_quality_counts": {
+    "direct": 148,
+    "indirect": 19,
+    "insufficient": 94,
+    "not_classified": 39
+  },
+  "numeric_claims_checked": 32,
+  "broken_internal_links": 0,
+  "R_executed": false,
+  "Quarto_executed": false,
+  "testthat_passed": null,
+  "HTML_builder": "pandoc 3.1.3",
+  "Python_version": "3.13.16",
+  "python_validation_passed": true,
+  "bibliography_entries": 83,
+  "report_tables": [
+    "ti_content",
+    "ti_context",
+    "pub_discovery",
+    "pub_extraction"
+  ],
+  "HTML_tables": 11,
+  "appendix_covers_all_criteria": true,
+  "previous_release_verification": "provenance/verification_before_editorial_20261011.json",
+  "current_editorial_notes": "provenance/merge_revision_20261012.json",
+  "data_sha256": {
+    "evidence_quality.csv": "0c75d1a37c5a54077694632e80178c183d72878b48ade167429f965410f3c2bc",
+    "publications_assessments.csv": "33d9ac051b729844713e9858b97ddcf95712cbe2541c9b6bde7c469d9e40733c",
+    "publications_criteria.csv": "688def8b93344decff3c3e206bcf06756133901f4eea381f26eaa92c852ccc56",
+    "publications_detailed_assessments.csv": "1ef21eecaf1dea7783c8c0168fd870a910f21137838a737b8ae9fa1e0a32bc93",
+    "publications_detailed_criteria.csv": "47bee02585985e89147e199005f0460f27e1a635ec8642af52c768c45e0c84e8",
+    "publications_solutions.csv": "14b77b9e79c64b7f814ae0264f831b93fbcd2aacb54ca85fd588096289e201e7",
+    "publications_sources.csv": "9c79120533c2ff430b3ce80600c8225e15a371b8e34aa92f821e7820df6b063d",
+    "references.csv": "83784c65e0fa7738ac0f9bf5f3845f23964d36def640b2ae9d703bcff01b8db8",
+    "solution_scopes.csv": "ff75c384fb0443eca36aedc45ac025a7ae4bb6371b5911819ee6f3d412403897",
+    "ti_assessments.csv": "dee0c1fba21e8e2217c3ce543b41afe646a2c82d098b2660fe144910d9dbd1ed",
+    "ti_criteria.csv": "6a902b4f1006a095b58eac312261c55686420c489d0b48e4efb3208540795fe7",
+    "ti_solutions.csv": "859a845b36bdf0384b8e3ea38df52a1304802d2d2d0952a96bf46164127cf337",
+    "ti_sources.csv": "2379d8661c6f2f9f8c3d3825794c8cc9a1ef69d849e4df3effdbc5ea2a6e98cf"
+  }
+}

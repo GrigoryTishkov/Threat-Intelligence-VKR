@@ -1,0 +1,12 @@
+.Rproj.user
+.Rhistory
+.RData
+.env
+arxivcti-data/
+renv/library/
+*.tar.gz
+arxivcti.Rcheck/
+__pycache__/
+logs/
+results/
+eval/annotations/texts/

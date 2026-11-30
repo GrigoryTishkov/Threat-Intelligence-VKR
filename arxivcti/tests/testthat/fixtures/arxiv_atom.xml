@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title type="html">ArXiv Query: search_query=&amp;id_list=2404.08144v2&amp;start=0&amp;max_results=10</title>
+  <id>http://arxiv.org/api/test</id>
+  <updated>2026-11-02T00:00:00-05:00</updated>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/2404.08144v2</id>
+    <updated>2024-04-17T16:31:14Z</updated>
+    <published>2024-04-11T22:07:31Z</published>
+    <title>LLM Agents can Autonomously Exploit One-day
+  Vulnerabilities</title>
+    <summary>  LLMs have becoming increasingly powerful. In this work, we show that LLM agents can
+autonomously exploit one-day vulnerabilities in real-world systems.
+</summary>
+    <author><name>Richard Fang</name></author>
+    <author><name>Daniel Kang</name><arxiv:affiliation>UIUC</arxiv:affiliation></author>
+    <arxiv:doi>10.0000/example.doi</arxiv:doi>
+    <link title="doi" href="http://dx.doi.org/10.0000/example.doi" rel="related"/>
+    <link href="http://arxiv.org/abs/2404.08144v2" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2404.08144v2" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+</feed>

@@ -1,0 +1,15 @@
+# Источник данных ClickHouse для аналитических панелей (требование Ф11).
+# Только чтение: для панелей рекомендуется отдельный пользователь с readonly = 1.
+apiVersion: 1
+datasources:
+  - name: ClickHouse
+    type: grafana-clickhouse-datasource
+    uid: arxivcti-clickhouse
+    jsonData:
+      host: clickhouse
+      port: 8123
+      protocol: http
+      username: arxivcti
+      defaultDatabase: arxivcti
+    secureJsonData:
+      password: $CLICKHOUSE_PASSWORD

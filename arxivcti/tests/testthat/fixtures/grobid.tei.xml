@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title level="a" type="main">A Study of Container Escapes</title></titleStmt>
+      <sourceDesc><biblStruct><analytic>
+        <author><persName><forename type="first">Alice</forename><surname>Smith</surname></persName>
+          <affiliation><orgName type="department">Department of Computer Science</orgName><orgName type="institution">Example University</orgName></affiliation></author>
+        <author><persName><forename type="first">Bob</forename><surname>Lee</surname></persName></author>
+      </analytic></biblStruct></sourceDesc>
+    </fileDesc>
+    <profileDesc><abstract><div><p>We study container escapes through runc.</p></div></abstract></profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div><head n="1">Introduction</head><p>Containers are widely deployed.</p></div>
+      <div><head n="2">Threat Model</head><p>The attacker controls a container image.</p></div>
+      <div><head n="5.1">Results</head><p>The exploit succeeded in 9 of 10 runs.</p></div>
+      <div><head n="6">Related Work</head><p>Prior escapes are surveyed below.</p></div>
+      <div><head>Container security.</head><p>Earlier tools detect 70% of escapes.</p></div>
+      <figure type="table"><head>Table 2:</head><figDesc>Success per runtime.</figDesc><table><row><cell>runc</cell><cell>90%</cell></row></table></figure>
+    </body>
+    <back>
+      <div type="acknowledgement"><div><head>Acknowledgements</head><p>We thank reviewers.</p></div></div>
+      <div type="annex"><div><head>A Prompts</head><p>Appendix text.</p></div></div>
+      <div type="references"><listBibl><biblStruct><analytic><title>Some reference</title></analytic></biblStruct></listBibl></div>
+    </back>
+  </text>
+</TEI>

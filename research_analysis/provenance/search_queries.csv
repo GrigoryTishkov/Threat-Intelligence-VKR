@@ -1,0 +1,5 @@
+search_id,date_utc,query,purpose,result,review_id
+Q01,2026-10-10,"site:support.elicit.com ""Create and save columns in Elicit""",Уточнить пользовательские столбцы,Найдена официальная справочная коллекция; целевая статья затем открыта по сохранённому адресу.,REV06
+Q02,2026-10-10,"site:scispace.com ""citation interlinking"" ChatPDF",Уточнить привязку ответа к PDF,"Выдача не дала подходящего документа; использована сохранённая официальная страница ChatPDF, раздел citation interlinking.",REV07
+Q03,2026-10-10,"site:ptsecurity.com ""PT Fusion теперь позволяет интегрировать""",Проверить форматы выгрузки PT Fusion,"Найден и прочитан официальный материал о STIX, JSON и CSV.",REV04
+Q04,2026-10-10,"site:urlhaus.abuse.ch/api/ ""Plain-Text URL List""",Уточнить состав списка URL,Найден раздел официальной документации; затем открыта страница Community API.,REV01

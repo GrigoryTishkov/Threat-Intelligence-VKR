@@ -1,0 +1,140 @@
+# Конфигурация по умолчанию. Собственный файл перекрывает только указанные в
+# нём параметры; load_config() ищет его так: переменная ARXIVCTI_CONFIG,
+# config.yml в рабочей папке, config.yml рядом с папкой проекта arxivcti.
+# Пароли и ключи в файлах не хранятся: указывается имя переменной окружения.
+
+lang: ru                       # язык описательных значений записи (ru | en)
+profile: profile/example_profile.yml
+env_file: ""                   # файл .env с паролями (тот же, что для docker compose);
+                               # относительный путь — от файла конфигурации
+
+versions:                      # меняются вручную при изменении файлов (NEWS.md)
+  prompts: "1.6.0"
+  schema: "1.5.0"
+
+screening:
+  structured: false            # раздельная оценка вклада, объекта и применимости
+  structured_scope: all        # all, after_rejection или topic_then_scope
+  review_additions: false      # передавать эксперту предложенные изменения первоначального отказа
+  review_negatives: true       # второй запрос только при первичном отказе
+
+storage:
+  backend: local               # local | clickhouse
+  dir: ./arxivcti-data         # исходные файлы публикаций и локальное хранилище
+
+annotation:                    # ручная разметка: эталон и ручной режим (вкладка «Разметка»)
+  enabled: false               # вкладка нужна только для экспериментальной оценки и в состав
+                               # системы не входит; true — показать её в интерфейсе
+  dir: ""                      # пусто — <storage$dir>/annotations; путь относительно файла
+                               # конфигурации, например arxivcti/eval/annotations (в компендиуме)
+  instruction_version: "1.0"   # версия инструкции эксперта (приложение к ВКР)
+
+clickhouse:
+  url: http://127.0.0.1:8123
+  database: arxivcti
+  user: arxivcti
+  password_env: CLICKHOUSE_PASSWORD
+  vector_index: true           # индекс vector_similarity по эмбеддингам фрагментов
+  text_index: true             # полнотекстовый индекс по фрагментам
+
+arxiv:
+  api_url: https://export.arxiv.org/api/query
+  abs_url: https://arxiv.org/abs/
+  html_url: https://arxiv.org/html/
+  pdf_url: https://arxiv.org/pdf/
+  delay_sec: 3                 # не чаще одного запроса в 3 с (правила API arXiv)
+  page_size: 100
+  max_results: 400             # предел на одну категорию или запрос за прогон
+  lookback_days: 3
+  sort_by: lastUpdatedDate     # новые работы и новые версии
+  user_agent: "arxivcti/0.1 (research prototype)"
+
+llm:
+  provider: openai_compatible  # LM Studio или llama.cpp (интерфейс OpenAI)
+  server: lmstudio             # lmstudio | llamacpp — для сведений о сервере
+  base_url: http://127.0.0.1:1234/v1
+  api_key_env: LMSTUDIO_API_KEY
+  model: qwen3.5-9b@q4_k_m     # API identifier модели в LM Studio
+  quantization: Q4_K_M
+  weights_file: ""             # путь к GGUF-файлу: хеш-сумма попадает в условия обработки
+  server_version: ""           # версия LM Studio (вводится вручную)
+  engine_version: ""           # версия движка llama.cpp, если сервер её не сообщает
+  temperature: 0
+  seed: 42
+  top_p: 1
+  # штрафы за повторы передаются явно: иначе сервер берёт значения из своих
+  # настроек (в LM Studio по умолчанию repeat penalty 1.1), а штраф мешает
+  # дословно копировать цитаты из текста
+  repeat_penalty: 1
+  presence_penalty: 0
+  frequency_penalty: 0
+  max_tokens: 4096
+  context_length: 16384        # контекст, заданный при загрузке модели
+  timeout_sec: 900
+  disable_thinking: true       # запрос без рассуждений (см. README)
+  extra_body: {}               # дополнительные поля запроса
+
+embeddings:
+  base_url: ""                 # пусто — тот же сервер, что и для генерации
+  model: text-embedding-nomic-embed-text-v1.5@q8_0
+  dim: 768
+  query_prefix: "search_query: "
+  document_prefix: "search_document: "
+  batch_size: 32
+  max_chars: 2000
+
+retrieval:
+  method: embeddings           # embeddings | keywords (без модели эмбеддингов)
+  max_chars: 14000             # объём фрагментов на одну группу полей
+  fragment_max_chars: 1800     # длинные абзацы делятся по предложениям
+  section_bonus: 0.15          # прибавка к сходству для профильных разделов
+
+validation:
+  max_retries: 1               # повторный запрос для отклонённых значений
+  require_result_context: true # результат без условий и способа оценки не сохраняется (подраздел 2.1)
+  verify_doubtful: true        # уточняющий запрос для сомнительных значений
+  min_quote_chars: 12
+
+mapping:
+  candidates: 10               # число кандидатов техник из справочников
+  max_techniques: 3
+  kb_dir: ./arxivcti-data/kb
+  attack_url: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+  atlas_url: https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/v6/ATLAS-latest.yaml
+  cwe_url: https://cwe.mitre.org/data/xml/cwec_latest.xml.zip   # проверка идентификаторов CWE
+
+grobid:
+  url: http://127.0.0.1:8070
+  timeout_sec: 180
+
+ocr:
+  lang: eng
+  dpi: 300
+  min_chars_per_page: 200      # меньше — считается, что текстового слоя нет
+
+rabbitmq:
+  host: 127.0.0.1
+  port: 5672
+  vhost: /
+  user: arxivcti
+  password_env: RABBITMQ_PASSWORD
+  heartbeat: 1800              # с; R однопоточен, см. README
+  max_attempts: 3
+  poll_sec: 2
+  queue_prefix: arxivcti       # очереди <префикс>.screening, .text, ...
+
+ui:
+  grafana_url: http://127.0.0.1:3000   # ссылка на панели во вкладке «Обзор»
+  users_file: ""               # учётные записи (Н6): пусто — без входа, только 127.0.0.1;
+                               # путь относительно файла конфигурации, создаётся user_set()
+  host: 127.0.0.1              # другой адрес — только со входом и, по сети, за прокси с TLS
+  port: 3838
+
+stix:
+  validate: true              # экспорт только после проверки валидатором OASIS
+  strict_types: true           # только типы объектов спецификации STIX 2.1
+
+python:                        # pika (RabbitMQ) и stix2-validator через reticulate >= 1.41 (uv)
+  version: ">=3.10"            # подходит установленный Python, без загрузки
+  # stix2-validator 3.3.1 на PyPI собран без схем OASIS и отклоняет любой бандл
+  packages: ["pika==1.4.4", "stix2-validator==3.2.0"]

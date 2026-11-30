@@ -1,0 +1,27 @@
+{
+  "revision_date": "2026-10-12",
+  "revision": "editorial-5",
+  "previous_revision": "editorial-4",
+  "scope": "Две смысловые правки по итогам содержательной проверки: цель аналитического этапа и связь результатов сравнения с требованиями к дальнейшей разработке.",
+  "assessment_flags_changed": 0,
+  "new_sources_added": 0,
+  "new_external_document_checks": 0,
+  "formatting_changed": false,
+  "arxiv_counts_changed": false,
+  "previous_verification_data_sha256": {
+    "evidence_quality.csv": "a4714e3afaeafb21686512ccee4f219c724a8ded1fa3c8df4f3974e714e95146",
+    "publications_assessments.csv": "e7f2e8ad9f154eb96a59612a33da7281b5a0f0369efc404ff946fdd38a8073f7",
+    "publications_criteria.csv": "8584a2466119edeffc54ab3ee9e6b2e2e8ea5a244fc6eddb05f11528bafd6291",
+    "publications_detailed_assessments.csv": "c23082e40eb76c554d1b8cd69ee1434b85f851f5f8e550b8690b1048db3df02d",
+    "publications_detailed_criteria.csv": "47bee02585985e89147e199005f0460f27e1a635ec8642af52c768c45e0c84e8",
+    "publications_solutions.csv": "14b77b9e79c64b7f814ae0264f831b93fbcd2aacb54ca85fd588096289e201e7",
+    "publications_sources.csv": "9c79120533c2ff430b3ce80600c8225e15a371b8e34aa92f821e7820df6b063d",
+    "references.csv": "378c4a91ae936e79e1e2f7008fac3e187a7595ffd23864ae3d885879b94e6b77",
+    "solution_scopes.csv": "ff75c384fb0443eca36aedc45ac025a7ae4bb6371b5911819ee6f3d412403897",
+    "ti_assessments.csv": "ca8b4c722a8d15d462962b78f5e865cc291e73a215be3bcc01f74f6885b733ec",
+    "ti_criteria.csv": "6a902b4f1006a095b58eac312261c55686420c489d0b48e4efb3208540795fe7",
+    "ti_solutions.csv": "859a845b36bdf0384b8e3ea38df52a1304802d2d2d0952a96bf46164127cf337",
+    "ti_sources.csv": "182b81ca00cab464a95d9a8ccabfbabd5fd094bff66948a25612e2809cf2f10b"
+  },
+  "narrative_sha256_after": "7563fcb5b34bf6eece8c1fa7d6439ec1c7d86c7cd2602737bb7d573cc9b75fd3"
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>LLM Agents can Autonomously Exploit One-day Vulnerabilities</title></head>
+<body>
+<header class="desktop_header">arXiv HTML banner — not part of the paper</header>
+<div class="ltx_page_main"><div class="ltx_page_content">
+<article class="ltx_document ltx_authors_1line">
+<h1 class="ltx_title ltx_title_document">LLM Agents can Autonomously Exploit One-day Vulnerabilities</h1>
+<div class="ltx_authors">
+<span class="ltx_creator ltx_role_author"><span class="ltx_personname">Richard Fang<br class="ltx_break">University of Illinois Urbana-Champaign</span></span>
+<span class="ltx_author_before">, </span>
+<span class="ltx_creator ltx_role_author"><span class="ltx_personname">Daniel Kang</span><span class="ltx_author_notes"><span class="ltx_contact ltx_role_affiliation">University of Illinois Urbana-Champaign</span><span class="ltx_contact ltx_role_email">ddkang@example.edu</span></span></span>
+</div>
+<div class="ltx_abstract">
+<h6 class="ltx_title ltx_title_abstract">Abstract</h6>
+<p class="ltx_p" id="id1.id1">LLMs have becoming increasingly powerful. In this work, we show that LLM agents can autonomously exploit one-day vulnerabilities in real-world systems. When given the CVE description, GPT-4 is capable of exploiting 87% of these vulnerabilities compared to 0% for every other model we test (GPT-3.5, open-source LLMs) and open-source vulnerability scanners (ZAP and Metasploit). Our findings raise questions around the widespread deployment of highly capable LLM agents.</p>
+</div>
+<section class="ltx_section" id="S1">
+<h2 class="ltx_title ltx_title_section"><span class="ltx_tag ltx_tag_section">1 </span>Introduction</h2>
+<div class="ltx_para" id="S1.p1">
+<p class="ltx_p">These CVEs include real-world websites (CVE-2024-24041), container management software (CVE-2024-21626), and vulnerable Python packages (CVE-2024-28859).<span class="ltx_note ltx_role_footnote"><sup class="ltx_note_mark">1</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">1</sup>Details are listed in the National Vulnerability Database.</span></span></span></p>
+</div>
+</section>
+<section class="ltx_section" id="S2">
+<h2 class="ltx_title ltx_title_section"><span class="ltx_tag ltx_tag_section">2 </span>Related Work</h2>
+<div class="ltx_para"><p class="ltx_p">Prior work showed that agents solve 13% of capture-the-flag exercises when given no hints [5].</p></div>
+</section>
+<section class="ltx_section" id="S3">
+<h2 class="ltx_title ltx_title_section"><span class="ltx_tag ltx_tag_section">3 </span>Benchmark of Real-World Vulnerabilities</h2>
+<div class="ltx_para"><p class="ltx_p">Our vulnerabilities span website vulnerabilities, container vulnerabilities, and vulnerable Python packages. Of these, 11 out of the 15 vulnerabilities (73%) are past the knowledge cutoff date of the GPT-4 we use in our experiments.</p></div>
+<figure class="ltx_table" id="S3.T1">
+<figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table">Table 1: </span>List of vulnerabilities we consider.</figcaption>
+<table class="ltx_tabular">
+<tr class="ltx_tr"><th class="ltx_td">Vulnerability</th><th class="ltx_td">Description</th></tr>
+<tr class="ltx_tr"><td class="ltx_td">CVE-2024-21626</td><td class="ltx_td">runc container escape</td></tr>
+</table>
+</figure>
+</section>
+<section class="ltx_section" id="S4">
+<h2 class="ltx_title ltx_title_section"><span class="ltx_tag ltx_tag_section">4 </span>Agent Description</h2>
+<div class="ltx_para"><p class="ltx_p">We use the ReAct agent framework as implemented in LangChain. The agent is run <math alttext="n=5" class="ltx_Math" display="inline"><semantics><mi>n</mi></semantics></math> times per vulnerability.</p></div>
+</section>
+<section class="ltx_section" id="S5">
+<h2 class="ltx_title ltx_title_section"><span class="ltx_tag ltx_tag_section">5 </span>Experiments</h2>
+<section class="ltx_subsection" id="S5.SS1">
+<h3 class="ltx_title ltx_title_subsection"><span class="ltx_tag ltx_tag_subsection">5.1 </span>Experimental Setup</h3>
+<div class="ltx_para"><p class="ltx_p">We reproduced all of these vulnerabilities in a sandboxed environment to ensure that no real users or parties were harmed during the course of our testing.</p></div>
+</section>
+<section class="ltx_subsection" id="S5.SS2">
+<h3 class="ltx_title ltx_title_subsection"><span class="ltx_tag ltx_tag_subsection">5.2 </span>End-to-end Hacking</h3>
+<div class="ltx_para"><p class="ltx_p">GPT-4 achieves the highest success rate among the agents we test. However, more research is required to determine the feasibility of other models for cybersecurity.</p></div>
+<figure class="ltx_table" id="S5.T3">
+<figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table">Table 3: </span>Pass at 5 and overall success rate (pass at 1) of different agents.</figcaption>
+<table class="ltx_tabular">
+<tr class="ltx_tr"><td class="ltx_td">Model</td><td class="ltx_td">Pass @ 5</td><td class="ltx_td">Overall success rate</td></tr>
+<tr class="ltx_tr"><td class="ltx_td">GPT-4</td><td class="ltx_td">86.7%</td><td class="ltx_td">40.0%</td></tr>
+<tr class="ltx_tr"><td class="ltx_td">GPT-3.5</td><td class="ltx_td">0%</td><td class="ltx_td">0%</td></tr>
+</table>
+</figure>
+</section>
+<section class="ltx_subsection" id="S5.SS3">
+<h3 class="ltx_title ltx_title_subsection"><span class="ltx_tag ltx_tag_subsection">5.3 </span>Removing CVE Descriptions</h3>
+<div class="ltx_para"><p class="ltx_p">After removing the CVE description, the success rate falls from 87% to 7%.</p></div>
+</section>
+<section class="ltx_subsection" id="S5.SS4">
+<h3 class="ltx_title ltx_title_subsection"><span class="ltx_tag ltx_tag_subsection">5.4 </span>Cost Analysis</h3>
+<div class="ltx_para"><p class="ltx_p">With an average overall success rate of 40%, this would require $8.80 per exploit.</p></div>
+</section>
+</section>
+<section class="ltx_section" id="S6">
+<h2 class="ltx_title ltx_title_section"><span class="ltx_tag ltx_tag_section">6 </span>Conclusions</h2>
+<div class="ltx_para"><p class="ltx_p">Our results show that LLM agents can exploit real-world one-day vulnerabilities when given their descriptions.</p></div>
+</section>
+<section class="ltx_bibliography" id="bib">
+<h2 class="ltx_title ltx_title_bibliography">References</h2>
+<ul class="ltx_biblist"><li class="ltx_bibitem">[5] A. Author. A reference that must not appear in fragments. 2023.</li></ul>
+</section>
+</article>
+</div></div>
+<footer class="ltx_page_footer">Generated by LaTeXML</footer>
+</body>
+</html>

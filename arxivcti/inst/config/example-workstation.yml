@@ -1,0 +1,28 @@
+# Пример конфигурации рабочей станции: локальный режим (без Docker,
+# RabbitMQ и ClickHouse), LM Studio с Qwen3.5 9B. Скопируйте файл в рабочую
+# папку, поправьте пути и передайте в load_config("config.yml").
+# Указываются только параметры, отличающиеся от inst/config/default.yml.
+# В путях Windows используйте прямую косую черту: C:/...
+
+storage:
+  backend: local
+  dir: C:/arxivcti-work/data          # записи, фрагменты, исходные файлы статей
+
+mapping:
+  kb_dir: C:/arxivcti-work/data/kb    # справочники ATT&CK и ATLAS
+
+# Профиль информационных потребностей: скопируйте inst/profile/example_profile.yml
+# в рабочую папку как profile.yml и замените темы и запросы на свои
+# (относительный путь — от папки этого файла).
+# profile: profile.yml
+
+llm:
+  base_url: http://127.0.0.1:1234/v1
+  model: qwen3.5-9b@q4_k_m            # API identifier в LM Studio: llm_server_info(cfg)$models
+  quantization: Q4_K_M
+  weights_file: ""                    # путь к .gguf — его SHA-256 войдёт в условия обработки
+  server_version: ""                  # версия LM Studio
+  context_length: 16384
+
+embeddings:
+  model: text-embedding-nomic-embed-text-v1.5@q8_0

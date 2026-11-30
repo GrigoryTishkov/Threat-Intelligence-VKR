@@ -1,0 +1,47 @@
+---
+title: "Повторение эксперимента"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Повторение эксперимента}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(eval = FALSE)
+```
+
+Порядок повторения оценки раздела 3 на рабочей станции.
+
+1. Окружение: R-пакеты по `renv.lock` (`renv::restore()`), сервисы по
+   `docker-compose.yml`, LM Studio с Qwen3.5 9B и Nomic Embed Text v1.5
+   (см. README). Проверка модели:
+
+```{r}
+library(arxivcti)
+cfg <- load_config("experiment.yml")
+check_llm(cfg)
+```
+
+2. Справочники тех же версий, что указаны в условиях обработки записей
+   (`rec$conditions$kb`), и наборы публикаций:
+
+```{r}
+source("data-raw/kb.R")
+pilot <- read.csv(system.file("extdata/sets/pilot_extraction.csv", package = "arxivcti"),
+                  colClasses = c(arxiv_id = "character"))  # иначе «2603.09190» станет числом
+```
+
+3. Обработка набора дважды при тех же условиях — для показателя стабильности:
+
+```{r}
+store <- open_store(cfg); kb <- load_kb(cfg)
+ids <- paste0(pilot$arxiv_id, "v", pilot$version)
+runs <- rbind(process_batch(ids, cfg, store, kb, screening = FALSE, repeat_run = 1),
+              process_batch(ids, cfg, store, kb, screening = FALSE, repeat_run = 2))
+```
+
+4. Показатели: по эталонной разметке — `inst/scripts/evaluate.R`; время —
+   `processing_time_stats(store, pilot$arxiv_id)`; точность цитирования —
+   `citation_precision(store, pilot$arxiv_id)`; стабильность — `stability()`
+   для записей двух прогонов (`store_get_record(..., run_id = ...)`).

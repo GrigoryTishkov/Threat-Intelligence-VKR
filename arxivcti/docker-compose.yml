@@ -1,0 +1,69 @@
+# Окружение системы (пункт 2.3.2, требование Н8): брокер, хранилище, разбор PDF,
+# аналитические панели. Сервер модели (LM Studio или llama-server) работает на
+# рабочей станции вне контейнеров, сервисы на R запускаются через Rscript.
+# Все порты открыты только на 127.0.0.1 (требование Н6).
+#
+# Образы закреплены тегом и дайджестом (получены при первом запуске на стенде
+# 03.11.2026: docker image inspect <образ> --format '{{index .RepoDigests 0}}').
+# При обновлении образа меняйте тег и дайджест вместе.
+#
+# Пароли задаются в файле .env (см. .env.example), который не входит в git.
+
+name: arxivcti
+
+services:
+  rabbitmq:
+    image: rabbitmq:4.3-management@sha256:1cc652597e8d31d2bb4afc3be60f84961fe17aa4edc5bf067cbf9834afcc441b
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: arxivcti
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?задайте RABBITMQ_PASSWORD}
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.3@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_DB: arxivcti
+      CLICKHOUSE_USER: arxivcti
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?задайте CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports:
+      - "127.0.0.1:8123:8123"
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    volumes:
+      - clickhouse:/var/lib/clickhouse
+
+  grobid:
+    # облегчённый образ на CPU: графический процессор занят языковой моделью
+    image: grobid/grobid:0.9.0-crf@sha256:24ba90eb1c959f65d812bcdb2cf79c677fa5fd7b95235de616b8bc9fa1317849
+    restart: unless-stopped
+    init: true
+    ulimits:
+      core: 0
+    ports:
+      - "127.0.0.1:8070:8070"
+
+  grafana:
+    image: grafana/grafana:13.2.0@sha256:3fd54ae1214669f8355f065ec9f6445d5279a3d77095ab048ca045685272429b
+    restart: unless-stopped
+    depends_on: [clickhouse]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?задайте GRAFANA_PASSWORD}
+      GF_PLUGINS_PREINSTALL: grafana-clickhouse-datasource
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./inst/docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana:/var/lib/grafana
+
+volumes:
+  rabbitmq:
+  clickhouse:
+  grafana:

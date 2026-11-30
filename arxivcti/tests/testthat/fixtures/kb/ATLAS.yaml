@@ -1,0 +1,17 @@
+format-version: 6.1.0
+collection:
+  name: ATLAS
+  version: '2026.10'
+  id: ATLAS-collection
+  object-type: collection
+techniques:
+  AML.T0051:
+    id: AML.T0051
+    name: LLM Prompt Injection
+    description: An adversary may craft malicious prompts as inputs to an LLM that cause the LLM to act in unintended ways.
+    object-type: technique
+  AML.T0054:
+    id: AML.T0054
+    name: LLM Jailbreak
+    description: An adversary may use a carefully crafted LLM Prompt Injection designed to place LLM in a state in which it will freely respond to any user input, bypassing any controls.
+    object-type: technique

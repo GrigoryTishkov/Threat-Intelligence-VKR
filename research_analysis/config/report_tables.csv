@@ -1,0 +1,20 @@
+table_id,topic,position,criterion_id,label
+ti_content,ti,1,I01;I05;I08;I09;I10,Индикаторы
+ti_content,ti,2,I11,CVE
+ti_content,ti,3,I12,ВПО
+ti_content,ti,4,I13,Группировки
+ti_content,ti,5,I14,ATT&CK / TTP
+ti_context,ti,1,T01,Время
+ti_context,ti,2,T02,Происхождение
+ti_context,ti,3,T03,Оценка опасности или достоверности
+ti_context,ti,4,T04;T05,Стандартизированная выдача
+pub_discovery,publications,1,G01,Поиск
+pub_discovery,publications,2,G02,Мониторинг
+pub_discovery,publications,3,G06,Граф цитирований
+pub_discovery,publications,4,G07,Карта тем
+pub_extraction,publications,1,G03,Полный текст
+pub_extraction,publications,2,G04,Поля по схеме
+pub_extraction,publications,3,G05,Собственные поля
+pub_extraction,publications,4,G08,Фрагменты
+pub_extraction,publications,5,G09,Экспорт извлечений
+pub_extraction,publications,6,G10,Схема угроз и защиты
